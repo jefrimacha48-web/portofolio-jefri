@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101713">
+  <title>Atar — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101713; --panel: #17231d; --panel2: #1d2c24;
+      --text: #f2f5ef; --muted: #a5b2a8; --accent: #a7e6bd;
+      --line: rgba(230,245,234,.13); --cream: #f4f5ef;
+      --ink: #17221b; --darkcard: #1b2821;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 80% 8%, rgba(91,153,112,.16), transparent 28rem),
+        radial-gradient(circle at 8% 55%, rgba(91,153,112,.09), transparent 25rem), var(--bg);
+      font-family: "DM Sans", sans-serif; line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:25px 0; }
+    .logo { font:700 20px "Space Grotesk"; letter-spacing:-1px; }
+    .logo span { color:var(--accent); }
+    nav { display:flex; gap:27px; color:var(--muted); font-size:14px; }
+    nav a:hover { color:var(--accent); }
+   .hero {
+  min-height:610px;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:20px;
+  align-items:center;
+  padding:55px 0 80px;
+} 
+    .eyebrow { color:var(--accent); text-transform:uppercase; letter-spacing:2.5px; font-size:11px; font-weight:700; }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font:600 clamp(42px,6vw,72px)/1.04 "Space Grotesk"; letter-spacing:-3.5px; margin:18px 0 22px; }
+    h1 span { color:var(--accent); }
+    .intro { max-width:540px; color:var(--muted); font-size:17px; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:12px 19px; border-radius:999px; border:1px solid var(--line); font-weight:700; font-size:13px; transition:.2s; cursor:pointer; }
+    .btn.primary { background:var(--accent); color:#102017; border-color:var(--accent); }
+    .btn:hover { transform:translateY(-3px); }
+    .hero-note { color:var(--muted); font-size:12px; margin-top:20px; }
+    .card-area {
+  min-height:490px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+    .card-area:before { content:""; position:absolute; width:340px; height:340px; border-radius:50%; background:rgba(167,230,189,.08); filter:blur(35px); }
+    .stage { width:100%; height:470px; position:relative; perspective:1000px; z-index:1; touch-action:pan-y; }
+    #rope { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+    .hang { position:absolute; top:0; left:0; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
+    .hang.drag { cursor:grabbing; }
+    .card3d { position:absolute; inset:0; transform-style:preserve-3d; }
+    .face { position:absolute; inset:0; border-radius:17px; padding:35px 28px 27px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:0 25px 55px rgba(0,0,0,.35); }
+   .front {
+  background:
+    linear-gradient(180deg, rgba(10,14,11,.08), rgba(10,14,11,.84)),
+    url("WhatsApp Image 2026-12-04 at 22.57.56.jpeg") center 30% / cover no-repeat;
+  color: white;
+    }
+    .front .card-role { color: #d8f6df; }
+    .front .card-small { color: rgba(255,255,255,.9); }
+    .front .mark { border-color: #d8f6df; }
+    .front .mark:after { background: #d8f6df; }
+    .back { background:var(--darkcard); color:#eef4ee; transform:rotateY(180deg); justify-content:flex-end; gap:3px; }
+    .slot { position:absolute; top:12px; left:50%; transform:translateX(-50%); width:36px; height:7px; border-radius:9px; background:#c9cec7; box-shadow:inset 0 1px 2px #777; }
+    .mark { width:30px; height:30px; border:2px solid #438a63; border-radius:50%; position:relative; }
+    .mark:after { content:""; position:absolute; inset:6px; border-radius:50%; background:#438a63; }
+    .card-name { font:700 29px/1.08 "Space Grotesk"; letter-spacing:-1px; overflow-wrap:anywhere; }
+    .card-role { margin-top:8px; color:#438a63; font-size:10px; text-transform:uppercase; letter-spacing:2px; font-weight:700; }
+    .card-small { color:#68736b; font-size:11px; }
+    .back .lbl { margin-top:10px; color:#9ca99f; font-size:9px; letter-spacing:2px; text-transform:uppercase; }
+    .back .val { font:500 14px "Space Grotesk"; overflow-wrap:anywhere; }
+    .shine { position:absolute; inset:0; pointer-events:none; background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.18),transparent 65%); opacity:.65; }
+    .card-controls { position:absolute; bottom:3px; left:0; right:0; display:flex; justify-content:center; gap:9px; z-index:2; }
+    .mini-btn { border:1px solid var(--line); color:var(--text); background:rgba(16,23,19,.75); border-radius:30px; padding:8px 14px; font-size:11px; cursor:pointer; }
+    .mini-btn:hover { border-color:var(--accent); color:var(--accent); }
+    section { padding:75px 0; border-top:1px solid var(--line); }
+    .section-head { max-width:620px; margin-bottom:32px; }
+    h2 { font:600 clamp(30px,4vw,43px)/1.12 "Space Grotesk"; letter-spacing:-1.7px; margin:12px 0; }
+    .section-head p { color:var(--muted); }
+    .about-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:18px; }
+    .panel { background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02)); border:1px solid var(--line); border-radius:18px; padding:26px; }
+    .panel p { color:var(--muted); margin-bottom:0; }
+    .facts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .fact { background:var(--panel); border-radius:14px; padding:18px; }
+    .fact strong { display:block; color:var(--accent); font:600 22px "Space Grotesk"; }
+    .fact span { color:var(--muted); font-size:12px; }
+    .skills { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .skill { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:21px; }
+    .skill .num { color:var(--accent); font:600 12px "Space Grotesk"; }
+    .skill h3 { font:600 18px "Space Grotesk"; margin:14px 0 6px; }
+    .skill p { color:var(--muted); font-size:13px; margin:0; }
+    .contact { display:flex; justify-content:space-between; align-items:center; gap:25px; padding:30px; border-radius:20px; background:linear-gradient(110deg,#203b2c,#17271e); border:1px solid rgba(167,230,189,.2); }
+    .contact p { color:#c2d1c6; margin:8px 0 0; }
+    footer { padding:25px 0 35px; color:var(--muted); font-size:12px; display:flex; justify-content:space-between; gap:15px; }
+    details { margin-top:20px; }
+    summary { color:var(--muted); font-size:12px; cursor:pointer; }
+    .edit-form { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:14px; }
+    .edit-form label { color:var(--muted); font-size:11px; display:grid; gap:5px; }
+    .edit-form input { width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--line); background:#101a14; color:var(--text); outline:none; }
+   /* SISTEM PINDAH HALAMAN */
+.page {
+  display: none;
+  min-height: 75vh;
+  padding: 50px 0;
+  border-top: 1px solid var(--line);
+}
+
+.page.active {
+  display: block;
+}
+
+/* Hero: teks kiri, lanyard kanan */
+.hero.page.active {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+}
+
+.card-area {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: visible;
+}
+.page-nav {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.page-nav button {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+   @media(max-width:800px) {
+  .hero.page.active {
+    grid-template-columns: 1fr;
+  }
+
+  .card-area {
+    min-height: 450px;
+  }
+}
+    @media(max-width:520px) {
+      .wrap { width:min(100% - 28px,1120px); }
+      header { align-items:flex-start; }
+      nav { gap:10px; flex-wrap:wrap; justify-content:flex-end; }
+      .hero { padding-bottom:45px; }
+      h1 { letter-spacing:-2px; }
+      .skills { grid-template-columns:1fr; }
+      .contact { align-items:flex-start; flex-direction:column; }
+      footer { flex-direction:column; }
+      .stage { height:440px; }
+      .edit-form { grid-template-columns:1fr; }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*:before,*:after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">JEPP<span>.</span></a>
+      <nav aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a><a href="#keahlian">Keahlian</a><a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero page active" id="beranda" style="border:0;padding-top:35px">
+        <div class="hero-copy">
+          <div class="eyebrow">Woi, Kie Websiteku</div>
+          <h1>Ruang kecil<br>untuk ide <span>besar.</span></h1>
+          <p class="intro">Saya Jefri, Mahasiswa paling malas.</p>
+          <div class="actions">
+            <button class="btn primary" onclick="bukaHalaman('tentang')">
+  Kenali saya
+</button>
+            <a class="btn" href="#kontak">Hubungi saya</a>
+          </div>
+          <p class="hero-note">Geser kartu 3D di samping, atau klik tombol untuk melihat sisi belakangnya.</p>
+        </div>
+
+        <div class="card-area">
+          <div class="stage" id="stage">
+            <canvas id="rope"></canvas>
+            <div class="hang" id="hang" tabindex="0" role="button" aria-label="Kartu nama 3D. Seret untuk mengayun, klik dua kali untuk membalik.">
+              <div class="card3d" id="card">
+                <div class="face front">
+                  <div class="slot"></div><div class="mark"></div>
+                  <div><div class="card-name" id="oName">Jefri Mpruy</div><div class="card-role" id="oRole">Mahasiswa & Web Enthusiast</div></div>
+                  <div class="card-small" id="oCity2">Indonesia</div><div class="shine"></div>
+                </div>
+                <div class="face back">
+                  <div class="slot"></div>
+                  <div class="lbl">Email</div><div class="val" id="oMail">infjefri355@gmail.com</div>
+                  <div class="lbl">Telepon</div><div class="val" id="oTel">+62 881 3988 158</div>
+                  <div class="lbl">Lokasi</div><div class="val" id="oCity">Kebumen, Indonesia</div>
+                  <div class="shine"></div>
+                </div>
+              </div>
+            </div>
+            <div class="card-controls">
+              <button class="mini-btn" id="flip" type="button">↻ wwalik</button>
+              <button class="mini-btn" id="swing" type="button">〰 goyangin</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tentang" class="page">
+        <div class="section-head"><div class="eyebrow">01 / Tentang saya</div><h2>Terus belajar, terus berkembang.</h2><p>Saya senang mengeksplorasi hal baru, terutama yang berhubungan dengan teknologi dan kreativitas digital.</p></div>
+        <div class="about-grid">
+          <div class="panel"><h3>Perkenalan singkat</h3><p>Website ini dibuat sebagai halaman profil pribadi. Di dalamnya terdapat informasi singkat, bagian keahlian, kontak, serta kartu nama 3D yang bisa digerakkan dan dibalik secara interaktif. Silakan ubah informasi contoh dengan data milikmu sendiri.</p></div>
+          <div class="facts">
+            <div class="fact"><strong>01</strong><span>Selalu ingin belajar</span></div>
+            <div class="fact"><strong>02</strong><span>Tertarik teknologi</span></div>
+            <div class="fact"><strong>03</strong><span>Kreatif dan eksploratif</span></div>
+            <div class="fact"><strong>04</strong><span>Berorientasi proses</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="keahlian" class="page">
+        <div class="section-head"><div class="eyebrow">02 / Fokus saya</div><h2>Hal yang sedang saya pelajari.</h2><p>Beberapa bidang yang ingin terus saya kembangkan.</p></div>
+        <div class="skills">
+          <article class="skill"><div class="num">01 — WEB</div><h3>Web Development</h3><p>Mempelajari struktur HTML, tampilan CSS, dan interaksi JavaScript untuk membangun website.</p></article>
+          <article class="skill"><div class="num">02 — TECH</div><h3>Teknologi</h3><p>Mengenal perangkat komputer, aplikasi, serta perkembangan teknologi informasi.</p></article>
+          <article class="skill"><div class="num">03 — DESIGN</div><h3>Desain Digital</h3><p>Mengeksplorasi tata letak, warna, tipografi, dan pengalaman pengguna.</p></article>
+        </div>
+      </section>
+
+      <section id="kontak" class="page">
+        <div class="contact">
+          <div><div class="eyebrow">03 / Kontak</div><h2>Mari terhubung.</h2><p>Punya ide atau ingin ngobrol? Silakan hubungi saya melalui email.</p></div>
+          <a class="btn primary" id="emailLink" href="mailto:infjefri355@gmail.com">Kirim email ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> Atar. Dibuat dengan HTML, CSS & JavaScript.</span><span>Personal Portfolio · Kartu Nama 3D</span></footer>
+  </div>
+
+  <script>
+  (() => {
+    const $ = id => document.getElementById(id);
+    $('year').textContent = new Date().getFullYear();
+
+    // Data kartu dapat diedit di bagian Ubah data kartu di bawah.
+    const stage = $('stage'), canvas = $('rope'), ctx = canvas.getContext('2d');
+    const hang = $('hang'), card = $('card');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const N = 8;
+    let pts = [], lengths = [], W = 0, H = 0, cw = 0, ch = 0, dpr = 1;
+    let yaw = 0, vyaw = 0, targetYaw = 0;
+    let dragging = false, dragX = 0, dragY = 0, offX = 0, offY = 0;
+    let accent = '#a7e6bd', frame = 0;
+
+    function bind(inputId, outputIds) {
+      $(inputId).addEventListener('input', e => {
+        outputIds.forEach(id => $(id).textContent = e.target.value || '—');
+        if (inputId === 'iMail') $('emailLink').href = 'mailto:' + e.target.value;
+      });
+    }
+    function setup() {
+      const r = stage.getBoundingClientRect();
+      W = r.width; H = r.height; dpr = Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+      cw = Math.max(155, Math.min(205, W*.58)); ch = cw*1.48;
+      if (ch > H*.68) { ch = H*.68; cw = ch/1.48; }
+      hang.style.width = cw+'px'; hang.style.height = ch+'px';
+      const rope = Math.min(H*.39, Math.max(60, H-ch-65));
+      const seg = rope/(N-1), ax = W/2, ay = 12, D = ch/2-13;
+      pts=[]; lengths=[];
+      for(let i=0;i<=N;i++){
+        const y=ay+(i<N?seg*i:seg*(N-1)+D), x=ax+(reduceMotion?0:i*5);
+        pts.push({x,y,px:x,py:y});
+        if(i>0) lengths.push(i<N?seg:D);
+      }
+      pts[0].x=pts[0].px=ax; pts[0].y=pts[0].py=ay;
+    }
+    function pointer(e){const r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+    hang.addEventListener('pointerdown', e=>{
+      const p=pointer(e), c=pts[N]; dragging=true; hang.classList.add('drag');
+      try{hang.setPointerCapture(e.pointerId);}catch(_){}
+      offX=c.x-p.x; offY=c.y-p.y; dragX=c.x; dragY=c.y;
+    });
+    hang.addEventListener('pointermove',e=>{
+      if(!dragging)return; const p=pointer(e);
+      dragX=Math.max(cw/2,Math.min(W-cw/2,p.x+offX));
+      dragY=Math.max(35+ch/2,Math.min(H-ch/2-5,p.y+offY));
+    });
+    function end(){dragging=false;hang.classList.remove('drag');}
+    hang.addEventListener('pointerup',end); hang.addEventListener('pointercancel',end);
+    function flip(){targetYaw=(Math.round(yaw/180)+1)*180;}
+    $('flip').addEventListener('click',flip);
+    hang.addEventListener('dblclick',flip);
+    hang.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){flip();e.preventDefault();}});
+    $('swing').addEventListener('click',()=>{const c=pts[N];c.px=c.x-28;vyaw+=10;});
+    function step(){
+      for(let i=1;i<=N;i++){
+        const p=pts[i];
+        if(dragging&&i===N){p.px=p.x;p.py=p.y;p.x+=(dragX-p.x)*.3;p.y+=(dragY-p.y)*.3;continue;}
+        const vx=(p.x-p.px)*.988,vy=(p.y-p.py)*.988;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+(i===N?.7:.25);
+      }
+      for(let k=0;k<14;k++)for(let i=0;i<N;i++){
+        const a=pts[i],b=pts[i+1],wa=i===0?0:1,wb=(dragging&&i+1===N)?0:1,total=wa+wb;
+        if(!total)continue;
+        const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.001,diff=(d-lengths[i])/d;
+        a.x+=dx*diff*wa/total;a.y+=dy*diff*wa/total;b.x-=dx*diff*wb/total;b.y-=dy*diff*wb/total;
+      }
+      const c=pts[N],lo=cw/2,hi=W-cw/2,floor=H-ch/2-5;
+      if(c.x<lo){c.x=lo;c.px=c.x+1;} if(c.x>hi){c.x=hi;c.px=c.x-1;}
+      if(c.y>floor){c.y=floor;c.py=c.y;}
+    }
+    function draw(){
+      const c=pts[N],hook=pts[N-1],ang=Math.atan2(c.x-hook.x,c.y-hook.y);
+      hang.style.transform=`translate(${(c.x-cw/2).toFixed(2)}px,${(c.y-ch/2).toFixed(2)}px) rotate(${-ang}rad)`;
+      card.style.transform=`rotateY(${yaw.toFixed(2)}deg)`;
+      ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+      ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='rgba(235,246,237,.65)';ctx.lineWidth=3;
+      ctx.beginPath();ctx.moveTo(W/2-23,pts[0].y);ctx.lineTo(W/2+23,pts[0].y);ctx.stroke();
+      ctx.strokeStyle=accent;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+      for(let i=1;i<N-1;i++){const mx=(pts[i].x+pts[i+1].x)/2,my=(pts[i].y+pts[i+1].y)/2;ctx.quadraticCurveTo(pts[i].x,pts[i].y,mx,my);}
+      ctx.lineTo(hook.x,hook.y);ctx.stroke();ctx.strokeStyle='rgba(235,246,237,.8)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(hook.x,hook.y,5,0,Math.PI*2);ctx.stroke();
+    }
+    function animate(){
+      step();const speed=pts[N].x-pts[N].px;
+      vyaw+=(dragging?speed*.15:speed*.3)+(targetYaw-yaw)*.045;vyaw*=.9;yaw+=vyaw;
+      if(frame++%30===0)accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||accent;
+      draw();requestAnimationFrame(animate);
+    }
+    setup();if('ResizeObserver'in window)new ResizeObserver(setup).observe(stage);else window.addEventListener('resize',setup);
+    requestAnimationFrame(animate);
+  })();
+
+  function bukaHalaman(id) {
+    document.querySelectorAll('.page').forEach(page => {
+      page.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    window.scrollTo(0, 0);
+  }
+  </script>
+</body>
+</html>
