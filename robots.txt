@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://jefrimacha48-web.github.io/portfolio-jefri/sitemap.xml
